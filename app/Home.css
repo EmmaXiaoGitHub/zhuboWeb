@@ -1,0 +1,240 @@
+/* ---------- General layout ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: transparent; 
+}
+
+/* ---------- Hero Section ---------- */
+/* ---------- Hero Section ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 50vh; /* ✅ fixed height for mobile and desktop */
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* ✅ Default and mobile: full stretch horizontally, crop vertically if needed */
+.slide-image {
+  position: absolute !important; /* override next/image fill */
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* fill horizontally, keep ratio */
+  object-position: center !important;
+}
+
+
+
+
+/* ---------- Section Styling ---------- */
+.services,
+.research {
+  width: 100%;
+  padding: 5rem 5vw;
+  text-align: center;
+  color: #222;
+  background: transparent; 
+  box-sizing: border-box;
+}
+
+/* ---------- Cards ---------- */
+.services {
+  text-align: center;
+  padding: 80px 0;
+ 
+}
+
+.services h2 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 50px;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+}
+
+.cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.card {
+  width: 320px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+  flex: 1;
+  padding: 24px;
+  color: #333;
+  font-size: 15px;
+  background: linear-gradient(to top right, #ffffff, #eef7ff);
+  overflow-y: auto;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.card-image::-webkit-scrollbar {
+  width: 6px;
+}
+.card-image::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.card-text {
+  padding: 20px 24px;
+  background: linear-gradient(to right, #f9fbff, #ecf4ff);
+  text-align: center;
+}
+
+.card-text p {
+  font-size: 18px;
+  font-weight: 600;
+  color: #003a90;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .card {
+    width: 280px;
+    min-height: 380px;
+  }
+}
+
+
+
+/* ---------- Research Section ---------- */
+.research {
+  padding: 60px 15%;
+  text-align: center;
+}
+
+.research h2 {
+  font-size: 28px;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.research-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 40px;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.research-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.number-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #003a90; /* deep blue like your reference */
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.research-item p {
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero {
+    height: 26vh; 
+  }
+ .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide-image {
+  position: absolute !important; /* override next/image fill */
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* fill horizontally, keep ratio */
+  object-position: center !important;
+}
+  .services,
+  .research {
+    padding: 3rem 2rem;
+  }
+    .cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .services h2 {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  .card-text p {
+    font-size: 17px;
+  }
+}

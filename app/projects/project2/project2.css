@@ -1,0 +1,280 @@
+/* -------- Overall Layout -------- */
+.project-page {
+  min-height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  color: #222;
+}
+
+/* -------- Banner Section (same as homepage hero) -------- */
+.banner-section {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  margin-left: -50vw;
+  height: 50vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.85);
+  display: block;
+}
+
+.banner-text {
+  position: absolute;
+  bottom: 2rem;
+  left: 4rem;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  max-width: 90%;
+}
+
+.banner-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.banner-text p {
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+/* -------- Section Base Style -------- */
+section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.intro-section,
+.function-section,
+.features-section,
+.advantages-section {
+  padding: 3rem 6rem 2rem;
+  background: transparent;
+}
+
+h2 {
+  color: #203665;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+  text-align: left; /* ✅ left-aligned subtitles */
+}
+
+.content,
+.function-list {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* -------- Function Section -------- */
+.function-section {
+  padding-bottom: 4rem;
+  text-align: left;
+}
+
+.function-img,
+.feature-img,
+.advantage-img {
+  display: block;            
+  margin: 2rem auto;         
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.function-img {
+  max-width: 1000px;
+  width: 100%;
+  height: auto;
+}
+
+.feature-img,
+.advantage-img {
+  max-width: 800px;
+  width: 100%;
+  height: auto;
+}
+
+/* -------- Features Section -------- */
+.features-section {
+  text-align: center;
+}
+
+.features-section .subtitle {
+  text-align: left; /* ✅ left-aligned subtitle */
+}
+
+.feature-img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* -------- Advantages Section -------- */
+.advantages-section {
+  text-align: center;
+}
+
+.advantages-section .subtitle {
+  text-align: left; /* ✅ left-aligned subtitle */
+}
+
+.advantage-img {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  display: block;
+  margin: 2rem auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+
+@media (max-width: 900px) {
+  /* ------- General Section Adjustments ------- */
+  .banner-section {
+    height: 26vh;
+  }
+   .banner-text {
+    bottom: 1.2rem;
+    left: 1.5rem;
+  }
+
+  .banner-text h1 {
+    font-size: 1.4rem;
+  }
+
+  .banner-text p {
+    font-size: 0.9rem;
+  }
+  .intro-section,
+  .function-section,
+  .features-section,
+  .advantages-section {
+    padding: 2rem 1.2rem 2rem;
+    text-align: left !important; /* ensure all left aligned */
+  }
+
+  /* ------- 系统简介 (Intro Section) ------- */
+  .intro-section h2 {
+    font-size: 1.5rem !important;
+    color: #203665 !important;
+    font-weight: 700;
+    text-align: left !important;
+    margin-bottom: 0.4rem;
+  }
+
+  .intro-section .subtitle {
+    text-align: left !important;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .intro-section .content {
+    text-align: left !important;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  /* ------- 主要功能 (Function Section) ------- */
+  .function-section h2 {
+    font-size: 1.5rem !important;
+    color: #203665 !important;
+    text-align: left !important;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .function-section .subtitle {
+    text-align: left !important;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .function-section .function-list,
+  .function-section li {
+    text-align: left !important;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  /* ------- 系统特点 (Features Section) ------- */
+  .features-section h2 {
+    font-size: 1.5rem !important;
+    color: #203665 !important;
+    text-align: left !important;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .features-section .subtitle {
+    text-align: left !important;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .feature-img {
+    width: 95% !important;
+    max-width: none !important;
+    height: auto;
+    margin: 1.2rem auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  /* ------- 系统优势 (Advantages Section) ------- */
+  .advantages-section h2 {
+    font-size: 1.5rem !important;
+    color: #203665 !important;
+    text-align: left !important;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .advantages-section .subtitle {
+    text-align: left !important;
+    color: #666 !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+  }
+
+  .advantage-img {
+    width: 95% !important;
+    max-width: none !important;
+    margin: 1.2rem auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+}

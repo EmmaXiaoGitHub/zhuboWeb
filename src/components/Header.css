@@ -1,0 +1,165 @@
+/* -------- Header Bar -------- */
+.header {
+    width: 100%;
+    background: linear-gradient(to right, #222b59 40%, #4a5c99 100%);
+    color: white;
+    position: relative;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: visible;
+    /* ✅ Dropdown visible */
+}
+
+/* Align everything left */
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* ✅ keeps logo + menu aligned left */
+    padding: 0.8rem 3rem;
+    gap: 3rem;
+    flex-wrap: nowrap;
+}
+
+/* Logo */
+.header-logo {
+    display: flex;
+    align-items: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    padding-right: 2rem;
+}
+
+/* Navigation links */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 1rem;
+    font-weight: 300;
+    flex-wrap: nowrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+.nav a:hover {
+    color: #d1d5db;
+}
+
+/* -------- Dropdown -------- */
+.dropdown-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.dropdown-btn:hover {
+    color: #d1d5db;
+}
+
+/* 🔻 Dropdown arrow animation */
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.arrow.open {
+    transform: rotate(180deg);
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.97);
+    border-radius: 8px;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    padding: 4px 0;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.dropdown-menu a {
+    color: #222;
+    text-decoration: none;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    transition: background 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: #eef1ff;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+/* ✅ Responsive adjustments */
+@media (max-width: 900px) {
+    .header-left {
+        flex-wrap: wrap;
+        padding: 1rem 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .header-logo {
+        border: none;
+        padding-right: 0;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+    }
+
+    .floating-menu {
+        position: absolute;
+        top: 110%;
+        left: 0;
+        transform: none;
+        width: auto;
+        background: white;
+        color: #222;
+        border-radius: 10px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
