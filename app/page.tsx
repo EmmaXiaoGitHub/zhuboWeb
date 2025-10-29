@@ -20,7 +20,6 @@ export default function Home() {
   return (
     <main className="home">
       <Header />
-
       <section className="hero">
         {images.map((img, i) => (
           <div
