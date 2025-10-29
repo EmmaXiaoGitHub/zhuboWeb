@@ -17,7 +17,6 @@ export default function Home() {
     }, 4000);
     return () => clearInterval(interval);
   }, []);
-
   return (
     <main className="home">
       <Header />
